@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Phieu nhap kho</title>
+</head>
+<body>
+<script>
+    
+    let tenSach = prompt("Nhap ten sach:");
+    let tenTacGia = prompt("Nhap ten tac gia:");
+    let namXuatBan = prompt("Nhap nam xuat ban:");
+    let giaTien = prompt("Nhap gia tien mot cuon:");
+    let soLuong = prompt("Nhap so luong nhap kho:");
+
+    
+    tenSach = tenSach.trim().toUpperCase();
+    tenTacGia = tenTacGia.toUpperCase();
+
+    namXuatBan = Number(namXuatBan);
+    giaTien = Number(giaTien);
+    soLuong = Number(soLuong);
+
+    
+    let maTacGia = tenTacGia.replace(/\s+/g, "").substring(0, 3);
+    let soNgauNhien = Math.floor(Math.random() * 1000) + 1;
+    let maSach = `${maTacGia}${namXuatBan}-${soNgauNhien}`;
+
+    
+    let namHienTai = 2026;
+    let tuoiSach = namHienTai - namXuatBan;
+    let tongGiaTri = giaTien * soLuong;
+
+    let keSach = Math.floor(Math.random() * 10) + 1;
+
+    
+    console.log(`
+--- PHIEU NHAP KHO ---
+
+Ma sach: ${maSach}
+Ten sach: ${tenSach}
+Tac gia: ${tenTacGia}
+Nam xuat ban: ${namXuatBan}
+Tuoi sach: ${tuoiSach} nam
+Tong gia tri: ${tongGiaTri} VND
+Ngan ke goi y: Ke so ${keSach}
+    `);
+</script>
+</body>
+</html>
